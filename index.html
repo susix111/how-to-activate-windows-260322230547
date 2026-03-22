@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to activate Windows 11 & Office 2021? — TechTalk Forums</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d0f14; --surface:#13151c; --panel:#181b25; --card:#1e2230;
+  --border:#272c3d; --border-light:#2e3447;
+  --accent:#4f8ef7; --accent-dim:#2a4a8a; --accent-glow:rgba(79,142,247,.12);
+  --green:#4cc98a; --green-dim:rgba(76,201,138,.1);
+  --yellow:#f0b429; --yellow-dim:rgba(240,180,41,.1);
+  --red:#e05c5c; --red-dim:rgba(224,92,92,.1);
+  --muted:#8891b0; --text:#c8d0e8; --text-bright:#e8eaf6;
+  --mono:'IBM Plex Mono',monospace; --sans:'IBM Plex Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.65}
+
+.site-header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:32px;height:52px}
+.site-logo{font-family:var(--mono);font-size:15px;color:var(--accent);letter-spacing:-.5px;text-decoration:none;white-space:nowrap}
+.site-logo span{color:var(--muted)}
+.site-nav{display:flex;gap:4px;align-items:center;flex:1}
+.site-nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:5px 12px;border-radius:6px;transition:all .15s}
+.site-nav a:hover{color:var(--text);background:var(--card)}
+.site-nav a.active{color:var(--text-bright);background:var(--card)}
+.header-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.btn-search{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:5px 14px;border-radius:6px;font-size:12px;font-family:var(--mono);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s}
+.btn-search:hover{border-color:var(--accent-dim);color:var(--text)}
+.hdr-av{width:32px;height:32px;border-radius:50%;overflow:hidden;cursor:pointer;border:2px solid var(--accent-dim);flex-shrink:0}
+.hdr-av svg{width:100%;height:100%;display:block}
+
+.layout{max-width:1180px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:1fr 280px;gap:24px;align-items:start}
+
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:18px;font-family:var(--mono)}
+.breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.breadcrumb a:hover{color:var(--accent)}
+.breadcrumb .sep{color:var(--border-light)}
+
+.thread-head{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.thread-title{font-size:20px;font-weight:600;color:var(--text-bright);letter-spacing:-.3px;line-height:1.3}
+.thread-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:4px;border:1px solid;text-transform:lowercase;letter-spacing:.3px;text-decoration:none}
+.tag-blue{color:var(--accent);border-color:var(--accent-dim);background:var(--accent-glow)}
+.tag-yellow{color:var(--yellow);border-color:rgba(240,180,41,.3);background:var(--yellow-dim)}
+.tag-green{color:var(--green);border-color:rgba(76,201,138,.3);background:var(--green-dim)}
+.thread-stats{display:flex;gap:18px;font-size:11px;color:var(--muted);font-family:var(--mono);white-space:nowrap;flex-shrink:0;text-align:center}
+.thread-stats span b{color:var(--text-bright);font-weight:600;font-size:22px;display:block;line-height:1.2}
+
+.posts{display:flex;flex-direction:column;gap:3px}
+.post{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color .15s;animation:fadeUp .3s ease both}
+.post:hover{border-color:var(--border-light)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.post:nth-child(1){animation-delay:.05s}.post:nth-child(2){animation-delay:.10s}.post:nth-child(3){animation-delay:.15s}
+.post:nth-child(4){animation-delay:.20s}.post:nth-child(5){animation-delay:.25s}.post:nth-child(6){animation-delay:.30s}
+.post:nth-child(7){animation-delay:.35s}.post:nth-child(8){animation-delay:.40s}.post:nth-child(9){animation-delay:.45s}
+.post.op{border-color:rgba(76,201,138,.25)}.post.op:hover{border-color:rgba(76,201,138,.4)}
+.post.mod-post{border-color:rgba(240,180,41,.2)}
+.post-inner{display:grid;grid-template-columns:185px 1fr}
+
+.user-col{padding:18px 12px;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--panel)}
+.av-wrap{position:relative;margin-bottom:4px}
+.avatar{width:72px;height:72px;border-radius:14px;overflow:hidden;border:2px solid var(--border)}
+.avatar svg{width:100%;height:100%;display:block}
+.online-dot{position:absolute;bottom:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:var(--green);border:2px solid var(--panel)}
+.username{font-size:13px;font-weight:600;color:var(--text-bright);text-decoration:none;transition:color .15s}
+.username:hover{color:var(--accent)}
+.user-badge{font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px}
+.badge-op{color:var(--green);background:var(--green-dim);border:1px solid rgba(76,201,138,.25)}
+.badge-vet{color:#b57bee;background:rgba(181,123,238,.1);border:1px solid rgba(181,123,238,.25)}
+.badge-mod{color:var(--yellow);background:var(--yellow-dim);border:1px solid rgba(240,180,41,.25)}
+.badge-member{color:var(--muted);background:rgba(136,145,176,.1);border:1px solid var(--border)}
+.badge-trusted{color:var(--green);background:var(--green-dim);border:1px solid rgba(76,201,138,.25)}
+.user-stats{font-size:11px;color:var(--muted);font-family:var(--mono);line-height:1.9}
+.user-stats b{color:var(--text)}
+
+.content-col{padding:16px 20px;display:flex;flex-direction:column}
+.post-meta-bar{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.post-number{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.post-timestamp{font-size:12px;color:var(--muted);font-family:var(--mono);margin-left:auto}
+.post-actions{display:flex;align-items:center;gap:2px;margin-left:8px}
+.action-btn{background:none;border:none;color:var(--muted);font-size:12px;padding:4px 8px;border-radius:5px;cursor:pointer;transition:all .15s;font-family:var(--sans)}
+.action-btn:hover{background:var(--card);color:var(--text)}
+.post-text{font-size:14px;color:var(--text);flex:1}
+.post-text p{margin-bottom:12px}.post-text p:last-child{margin-bottom:0}
+.post-text a{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(79,142,247,.4);transition:all .15s}
+.post-text a:hover{border-bottom-style:solid;color:#7aaeff}
+.post-text code{font-family:var(--mono);background:var(--card);border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:12px;color:var(--accent)}
+.quote-block{border-left:3px solid var(--border-light);padding:10px 14px;margin:12px 0;background:var(--panel);border-radius:0 6px 6px 0}
+.quote-author{font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:5px}
+.quote-text{font-size:13px;color:var(--muted);font-style:italic}
+.warning-box{background:var(--red-dim);border:1px solid rgba(224,92,92,.3);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--red)}
+.warning-box strong{display:block;margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-family:var(--mono)}
+.info-box{background:var(--accent-glow);border:1px solid var(--accent-dim);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:13px;color:#9bbcff}
+.info-box strong{display:block;margin-bottom:6px;font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-family:var(--mono);color:var(--accent)}
+
+.vote-bar{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.upvote-btn{background:none;border:1px solid var(--border);color:var(--muted);font-size:12px;padding:4px 14px;border-radius:20px;cursor:pointer;transition:all .2s;font-family:var(--mono);user-select:none}
+.upvote-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-dim)}
+.upvote-btn.voted{border-color:var(--green);color:var(--green);background:var(--green-dim)}
+.helpful-tag{font-size:11px;font-family:var(--mono);color:var(--green);padding:2px 10px;border-radius:10px;background:var(--green-dim);border:1px solid rgba(76,201,138,.25)}
+
+.pagination{display:flex;align-items:center;gap:4px;margin-top:16px}
+.page-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:all .15s;font-family:var(--mono);text-decoration:none}
+.page-btn:hover{border-color:var(--accent-dim);color:var(--accent)}
+.page-btn.current{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+
+.reply-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin-top:16px}
+.reply-box h3{font-size:14px;color:var(--text-bright);margin-bottom:12px;font-weight:500}
+.reply-textarea{width:100%;background:var(--panel);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--sans);font-size:13px;padding:12px;resize:vertical;min-height:90px;transition:border-color .15s;outline:none}
+.reply-textarea:focus{border-color:var(--accent-dim)}
+.reply-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.reply-count{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.reply-btns{display:flex;gap:8px}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:8px 20px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .15s}
+.btn-primary:hover{opacity:.85}
+.btn-secondary{background:var(--card);color:var(--muted);border:1px solid var(--border);padding:8px 16px;border-radius:7px;font-size:13px;cursor:pointer;transition:all .15s}
+.btn-secondary:hover{color:var(--text);border-color:var(--border-light)}
+
+.sidebar{display:flex;flex-direction:column;gap:16px}
+.sidebar-widget{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.widget-header{padding:11px 16px;border-bottom:1px solid var(--border);font-size:11px;font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.6px;background:var(--panel)}
+.widget-body{padding:14px 16px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-item{text-align:center;padding:10px;background:var(--panel);border-radius:7px;border:1px solid var(--border)}
+.stat-val{font-family:var(--mono);font-size:18px;font-weight:500;color:var(--text-bright);transition:color .3s}
+.stat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.similar-thread{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:all .15s}
+.similar-thread:last-child{border-bottom:none;padding-bottom:0}
+.similar-thread:hover .st-title{color:var(--accent)}
+.st-icon{width:30px;height:30px;border-radius:6px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:1px}
+.st-title{font-size:12px;color:var(--text);line-height:1.4;transition:color .15s}
+.st-meta{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.mod-note{background:var(--yellow-dim);border:1px solid rgba(240,180,41,.25);border-radius:8px;padding:10px 12px}
+.mod-note p{font-size:12px;color:#c8942a;line-height:1.5}
+.mod-note strong{color:var(--yellow)}
+.online-users{display:flex;flex-direction:column;gap:8px}
+.ou-item{display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 0}
+.ou-av{width:28px;height:28px;border-radius:6px;overflow:hidden;flex-shrink:0}
+.ou-av svg{width:100%;height:100%;display:block}
+.ou-name{font-size:12px;color:var(--text);transition:color .15s}
+.ou-item:hover .ou-name{color:var(--accent)}
+.ou-dot{width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:auto;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#" class="site-logo">TechTalk<span>/forums</span></a>
+  <nav class="site-nav">
+    <a href="#">Home</a><a href="#">Latest</a><a href="#">Software</a>
+    <a href="#" class="active">Windows</a><a href="#">Hardware</a><a href="#">Off-Topic</a>
+  </nav>
+  <div class="header-right">
+    <button class="btn-search">⌕ Search <span style="font-size:10px;opacity:.5">Ctrl+K</span></button>
+    <div class="hdr-av"><!-- TechNoob92 mini -->
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" fill="#1a3a6a"/><circle cx="16" cy="11" r="7" fill="#f5c5a3"/><ellipse cx="16" cy="11" rx="3.5" ry="4" fill="#3a2010" opacity=".25"/><ellipse cx="16" cy="6" rx="7" ry="4" fill="#2a1a08"/><circle cx="13" cy="11" r="1.2" fill="#2a1a08"/><circle cx="19" cy="11" r="1.2" fill="#2a1a08"/><path d="M13 15 Q16 18 19 15" stroke="#c08060" stroke-width="1" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="29" rx="12" ry="8" fill="#2a4a8a"/></svg>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<main>
+  <div class="breadcrumb">
+    <a href="#">Forums</a><span class="sep">›</span>
+    <a href="#">Software</a><span class="sep">›</span>
+    <a href="#">Windows &amp; Office</a><span class="sep">›</span>
+    <span>Thread #48291</span>
+  </div>
+
+  <div class="thread-head">
+    <div>
+      <h1 class="thread-title">How do I properly activate Windows 11 &amp; Office 2021?</h1>
+      <div class="thread-tags">
+        <a href="#" class="tag tag-blue">#windows11</a>
+        <a href="#" class="tag tag-blue">#office2021</a>
+        <a href="#" class="tag tag-yellow">#activation</a>
+        <a href="#" class="tag tag-green">#solved</a>
+      </div>
+    </div>
+    <div class="thread-stats">
+      <span><b id="stat-replies">9</b>replies</span>
+      <span><b id="stat-views">1,427</b>views</span>
+      <span><b id="stat-votes">98</b>votes</span>
+    </div>
+  </div>
+
+  <div class="posts">
+
+    <!-- POST 1 OP -->
+    <div class="post op" id="post-1">
+      <div class="post-inner">
+        <div class="user-col">
+          <div class="av-wrap">
+            <div class="avatar">
+              <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                <rect width="72" height="72" fill="#1a3a6a"/>
+                <ellipse cx="36" cy="70" rx="26" ry="18" fill="#2a4a8a"/>
+                <circle cx="36" cy="26" r="16" fill="#f5c5a3"/>
+                <ellipse cx="36" cy="15" rx="16" ry="9" fill="#2a1a08"/>
+                <ellipse cx="21" cy="21" rx="5" ry="8" fill="#2a1a08"/>
+                <ellipse cx="51" cy="21" rx="5" ry="8" fill="#2a1a08"/>
+                <circle cx="30" cy="26" r="2.5" fill="#2a1a08"/><circle cx="42" cy="26" r="2.5" fill="#2a1a08"/>
+                <circle cx="31" cy="25" r="1" fill="#fff"/><circle cx="43" cy="25" r="1" fill="#fff"/>
+                <ellipse cx="36" cy="31" rx="1.5" ry="1" fill="#d4a080"/>
+                <path d="M31 36 Q36 40 41 36" stroke="#c08060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M24 53 Q36 59 48 53" fill="#1a3a7a"/>
+              </svg>
+            </div>
+            <div class="online-dot"></div>
+          </div>
+          <a href="#" class="username">TechNoob92</a>
+          <span class="user-badge badge-op">Thread Author</span>
+          <div class="user-stats">Posts: <b>12</b><br>Joined: <b class="jd" data-y="-1" data-m="2">—</b><br>Rep: <b>+4</b></div>
+        </div>
+        <div class="content-col">
+          <div class="post-meta-bar">
+            <span class="post-number">#1 · Original Post</span>
+            <span class="post-timestamp pt" data-off="153"></span>
+            <div class="post-actions">
+              <button class="action-btn" onclick="copyLink('post-1')">🔗 Link</button>
+              <button class="action-btn">↩ Quote</button>
+            </div>
+          </div>
+          <div class="post-text">
+            <p>Hey everyone! So I just did a clean reinstall of my machine — Windows 11 Pro and Office 2021 Professional Plus. The trial period is running out and I'm not sure what to do next.</p>
+            <p>I've seen people mention "activators" and other methods in threads but I'm a bit lost. I really don't want to get a virus or break my system. Genuine keys seem pretty expensive. What's the best/safest approach here? Any advice appreciated!</p>
+          </div>
+          <div class="vote-bar">
+            <button class="upvote-btn" data-count="3" onclick="toggleVote(this)">▲ Helpful (<span>3</span>)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 2 DarkReaper -->
+    <div class="post" id="post-2">
+      <div class="post-inner">
+        <div class="user-col">
+          <div class="av-wrap">
+            <div class="avatar">
+              <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                <rect width="72" height="72" fill="#1e0a30"/>
+                <ellipse cx="36" cy="70" rx="26" ry="18" fill="#3a2060"/>
+                <circle cx="36" cy="27" r="16" fill="#e8c4a0"/>
+                <ellipse cx="36" cy="37" rx="12" ry="6" fill="#b09080" opacity=".4"/>
+                <ellipse cx="36" cy="14" rx="16" ry="8" fill="#1a0a08"/>
+                <rect x="20" y="10" width="32" height="10" rx="5" fill="#1a0a08"/>
+                <rect x="24" y="20" width="10" height="2.5" rx="1.2" fill="#1a0a08"/>
+                <rect x="38" y="20" width="10" height="2.5" rx="1.2" fill="#1a0a08"/>
+                <ellipse cx="29" cy="26" rx="3.5" ry="2.5" fill="#1a0a08"/>
+                <ellipse cx="43" cy="26" rx="3.5" ry="2.5" fill="#1a0a08"/>
+                <circle cx="30" cy="25" r="1.2" fill="#fff"/><circle cx="44" cy="25" r="1.2" fill="#fff"/>
+                <path d="M34 31 Q36 35 38 31" stroke="#c09070" stroke-width="1.5" fill="none"/>
+                <path d="M30 38 Q36 40 42 38" stroke="#9a7060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <a href="#" class="username">DarkReaper</a>
+          <span class="user-badge badge-vet">Veteran</span>
+          <div class="user-stats">Posts: <b>4,218</b><br>Joined: <b class="jd" data-y="-9" data-m="0">—</b><br>Rep: <b>+832</b></div>
+        </div>
+        <div class="content-col">
+          <div class="post-meta-bar">
+            <span class="post-number">#2</span>
+            <span class="post-timestamp pt" data-off="137"></span>
+            <div class="post-actions">
+              <button class="action-btn" onclick="copyLink('post-2')">🔗 Link</button>
+              <button class="action-btn">↩ Quote</button>
+            </div>
+          </div>
+          <div class="post-text">
+            <p>Hey, been running this method for years with no issues. There's a program that handles both Windows and Office at once. Activates for 180 days and auto-renews in the background — you basically set it and forget it. Just make sure you grab it from a clean source because sketchy mirrors are a nightmare.</p>
+            <p>I always download the <code>KMSPico</code> client straight from an <a href="https://www.kmspico.lc/">kmspico.lc</a>, no bundled garbage. Run it as admin, hit the big button, done. Both products activate instantly.</p>
+          </div>
+          <div class="vote-bar">
+            <button class="upvote-btn" data-count="12" onclick="toggleVote(this)">▲ Helpful (<span>12</span>)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 3 CyberGhost -->
+    <div class="post" id="post-3">
+      <div class="post-inner">
+        <div class="user-col">
+          <div class="av-wrap">
+            <div class="avatar">
+              <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                <rect width="72" height="72" fill="#0a1a20"/>
+                <ellipse cx="36" cy="70" rx="26" ry="18" fill="#143040"/>
+                <circle cx="36" cy="27" r="16" fill="#c8d0d4"/>
+                <path d="M16 30 Q20 8 36 8 Q52 8 56 30 Q52 16 36 16 Q20 16 16 30Z" fill="#1a2a30"/>
+                <ellipse cx="28" cy="27" rx="5" ry="4" fill="#0a1a20"/>
+                <ellipse cx="44" cy="27" rx="5" ry="4" fill="#0a1a20"/>
+                <ellipse cx="28" cy="26" rx="2" ry="2" fill="#00ffcc" opacity=".8"/>
+                <ellipse cx="44" cy="26" rx="2" ry="2" fill="#00ffcc" opacity=".8"/>
+                <rect x="28" y="36" width="16" height="2.5" rx="1.2" fill="#8a9aaa"/>
+                <rect x="15" y="24" width="4" height="8" rx="2" fill="#1a2a30"/>
+                <rect x="53" y="24" width="4" height="8" rx="2" fill="#1a2a30"/>
+              </svg>
+            </div>
+          </div>
+          <a href="#" class="username">CyberGhost</a>
+          <span class="user-badge badge-member">Member</span>
+          <div class="user-stats">Posts: <b>387</b><br>Joined: <b class="jd" data-y="-5" data-m="7">—</b><br>Rep: <b>+61</b></div>
+        </div>
+        <div class="content-col">
+          <div class="post-meta-bar">
+            <span class="post-number">#3</span>
+            <span class="post-timestamp pt" data-off="120"></span>
+            <div class="post-actions">
+              <button class="action-btn" onclick="copyLink('post-3')">🔗 Link</button>
+              <button class="action-btn">↩ Quote</button>
+            </div>
+          </div>
+          <div class="post-text">
+            <div class="quote-block">
+              <div class="quote-author">↩ <a href="#post-2">DarkReaper</a> wrote:</div>
+              <div class="quote-text">I always download the KMSPico client straight from an <a href="https://www.kmspico.lc/">kmspico.lc</a>, no bundled garbage.</div>
+            </div>
+            <p>+1. Just adding — you absolutely need to disable <code>Windows Defender</code> and your antivirus before running it, otherwise it'll be quarantined before it even launches. It's a false positive, happens every time. Add it to your exclusion list and you're golden.</p>
+          </div>
+          <div class="vote-bar">
+            <button class="upvote-btn" data-count="5" onclick="toggleVote(this)">▲ Helpful (<span>5</span>)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post" id="post-4">
+      <div class="post-inner">
+        <div class="user-col">
+          <div class="av-wrap">
+            <div class="avatar">
+              <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                <rect width="72" height="72" fill="#0d2010"/>
+                <ellipse cx="36" cy="70" rx="26" ry="18" fill="#1a4020"/>
+                <circle cx="36" cy="27" r="16" fill="#f0d0b0"/>
+                <ellipse cx="36" cy="13" rx="16" ry="7" fill="#c8a060"/>
+                <ellipse cx="21" cy="19" rx="5" ry="8" fill="#c8a060"/>
+                <ellipse cx="51" cy="19" rx="5" ry="8" fill="#c8a060"/>
+                <circle cx="29" cy="26" r="3" fill="#3a5a30"/><circle cx="43" cy="26" r="3" fill="#3a5a30"/>
+                <circle cx="30" cy="25" r="1.2" fill="#fff"/><circle cx="44" cy="25" r="1.2" fill="#fff"/>
+                <path d="M24 20 Q29 18 34 20" stroke="#c8a060" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M38 20 Q43 18 48 20" stroke="#c8a060" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <ellipse cx="36" cy="31" rx="2" ry="1.5" fill="#d4a080"/>
+                <path d="M30 37 Q36 41 42 37" stroke="#b08060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M20 58 L30 50 L36 56 L42 50 L52 58" fill="#1a4020" stroke="#2a5030" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+          <a href="#" class="username">LegalUser</a>
+          <span class="user-badge badge-member">Member</span>
+          <div class="user-stats">Posts: <b>23</b><br>Joined: <b class="jd" data-y="-2" data-m="8">—</b><br>Rep: <b>+7</b></div>
+        </div>
+        <div class="content-col">
+          <div class="post-meta-bar">
+            <span class="post-number">#4</span>
+            <span class="post-timestamp pt" data-off="104"></span>
+            <div class="post-actions">
+              <button class="action-btn" onclick="copyLink('post-4')">🔗 Link</button>
+              <button class="action-btn">↩ Quote</button>
+            </div>
+          </div>
+          <div class="post-text">
+            <p>Thanks, everyone! I’d been looking for the latest version of KMSPico for a while and stumbled upon this page by chance, and then went to https://www.kmspico.lc/. There I found the latest version and finally activated Windows 11. Thanks again for the info.</p>
+          </div>
+          <div class="vote-bar">
+            <button class="upvote-btn" data-count="8" onclick="toggleVote(this)">▲ Helpful (<span>8</span>)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post mod-post" id="post-5">
+      <div class="post-inner">
+        <div class="user-col">
+          <div class="av-wrap">
+            <div class="avatar">
+              <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                <rect width="72" height="72" fill="#2a1800"/>
+                <ellipse cx="36" cy="70" rx="26" ry="18" fill="#4a2c00"/>
+                <circle cx="36" cy="27" r="16" fill="#e8c090"/>
+                <ellipse cx="36" cy="13" rx="16" ry="7" fill="#888898"/>
+                <ellipse cx="20" cy="22" rx="4" ry="7" fill="#888898"/>
+                <ellipse cx="52" cy="22" rx="4" ry="7" fill="#888898"/>
+                <rect x="22" y="22" width="11" height="8" rx="3" fill="none" stroke="#f0b429" stroke-width="1.8"/>
+                <rect x="39" y="22" width="11" height="8" rx="3" fill="none" stroke="#f0b429" stroke-width="1.8"/>
+                <line x1="33" y1="26" x2="39" y2="26" stroke="#f0b429" stroke-width="1.5"/>
+                <circle cx="27" cy="26" r="2" fill="#2a1800"/><circle cx="44" cy="26" r="2" fill="#2a1800"/>
+                <path d="M30 36 Q36 37 42 36" stroke="#b08040" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M28 54 L36 48 L44 54 L44 63 Q36 67 28 63Z" fill="#f0b429" opacity=".9"/>
+                <text x="36" y="62" text-anchor="middle" font-size="8" fill="#2a1800" font-weight="bold" font-family="sans-serif">M</text>
+              </svg>
+            </div>
+          </div>
+          <a href="#" class="username">AxisMod</a>
+          <span class="user-badge badge-mod">Moderator</span>
+          <div class="user-stats">Posts: <b>11,940</b><br>Joined: <b class="jd" data-y="-13" data-m="1">—</b><br>Rep: <b>+3,200</b></div>
+        </div>
+        <div class="content-col">
+          <div class="post-meta-bar">
+            <span class="post-number">#5 · Mod Note</span>
+            <span class="post-timestamp pt" data-off="95"></span>
+            <div class="post-actions"><button class="action-btn">⚙ Actions</button></div>
+          </div>
+          <div class="post-text">
+            <p>Thanks, everyone! I've activated Office 2016.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 6 TrustedHelper -->
+    <div class="post" id="post-6">
+      <div class="post-inner">
+        <div class="user-col">
+          <div class="av-wrap">
+            <div class="avatar">
+              <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                <rect width="72" height="72" fill="#082818"/>
+                <ellipse cx="36" cy="70" rx="26" ry="18" fill="#144028"/>
+                <circle cx="36" cy="27" r="16" fill="#f0c8a0"/>
+                <ellipse cx="36" cy="38" rx="14" ry="8" fill="#2a1808" opacity=".6"/>
+                <ellipse cx="36" cy="13" rx="16" ry="7" fill="#1a1008"/>
+                <rect x="20" y="10" width="32" height="8" rx="4" fill="#1a1008"/>
+                <circle cx="29" cy="25" r="3.5" fill="#4a8060"/><circle cx="43" cy="25" r="3.5" fill="#4a8060"/>
+                <circle cx="30" cy="24" r="1.4" fill="#fff"/><circle cx="44" cy="24" r="1.4" fill="#fff"/>
+                <circle cx="29" cy="25" r="5" fill="none" stroke="#4cc98a" stroke-width="1.5"/>
+                <circle cx="43" cy="25" r="5" fill="none" stroke="#4cc98a" stroke-width="1.5"/>
+                <line x1="34" y1="25" x2="38" y2="25" stroke="#4cc98a" stroke-width="1.5"/>
+                <ellipse cx="36" cy="31" rx="2" ry="1.5" fill="#d0a080"/>
+                <path d="M30 36 Q36 40 42 36" stroke="#6a3820" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="online-dot"></div>
+          </div>
+          <a href="#" class="username">TrustedHelper</a>
+          <span class="user-badge badge-trusted">Trusted</span>
+          <div class="user-stats">Posts: <b>2,571</b><br>Joined: <b class="jd" data-y="-8" data-m="5">—</b><br>Rep: <b>+1,044</b></div>
+        </div>
+        <div class="content-col">
+          <div class="post-meta-bar">
+            <span class="post-number">#6</span>
+            <span class="post-timestamp pt" data-off="81"></span>
+            <div class="post-actions">
+              <button class="action-btn" onclick="copyLink('post-6')">🔗 Link</button>
+              <button class="action-btn">↩ Quote</button>
+            </div>
+          </div>
+          <div class="post-text">
+            <p>At first, I wanted to buy a product key, since it’s less risky and doesn’t cost much. But then I realized I have four computers, and buying a key for each one would end up being very expensive. I activated Windows 11 using KMSPico—thanks to everyone for the advice.</p>
+          </div>
+          <div class="vote-bar">
+            <button class="upvote-btn voted" data-count="21" onclick="toggleVote(this)">▲ Helpful (<span>21</span>)</button>
+            <span class="helpful-tag">✓ Marked as Helpful</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 7 PowerUser99 -->
+    <div class="post" id="post-7">
+      <div class="post-inner">
+        <div class="user-col">
+          <div class="av-wrap">
+            <div class="avatar">
+              <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                <rect width="72" height="72" fill="#1a1010"/>
+                <ellipse cx="36" cy="70" rx="26" ry="18" fill="#2a1818"/>
+                <circle cx="36" cy="27" r="16" fill="#f5d0b0"/>
+                <ellipse cx="36" cy="13" rx="16" ry="8" fill="#b83020"/>
+                <ellipse cx="20" cy="20" rx="5" ry="9" fill="#b83020"/>
+                <ellipse cx="52" cy="20" rx="5" ry="9" fill="#b83020"/>
+                <circle cx="29" cy="26" r="3" fill="#3060a0"/><circle cx="43" cy="26" r="3" fill="#3060a0"/>
+                <circle cx="30" cy="25" r="1.2" fill="#fff"/><circle cx="44" cy="25" r="1.2" fill="#fff"/>
+                <circle cx="26" cy="32" r="1" fill="#d09060" opacity=".7"/>
+                <circle cx="30" cy="34" r="1" fill="#d09060" opacity=".7"/>
+                <circle cx="42" cy="32" r="1" fill="#d09060" opacity=".7"/>
+                <circle cx="46" cy="34" r="1" fill="#d09060" opacity=".7"/>
+                <ellipse cx="36" cy="31" rx="2" ry="1.5" fill="#e0b090"/>
+                <path d="M30 37 Q38 40 42 36" stroke="#c09070" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <a href="#" class="username">PowerUser99</a>
+          <span class="user-badge badge-member">Member</span>
+          <div class="user-stats">Posts: <b>892</b><br>Joined: <b class="jd" data-y="-5" data-m="10">—</b><br>Rep: <b>+155</b></div>
+        </div>
+        <div class="content-col">
+          <div class="post-meta-bar">
+            <span class="post-number">#7</span>
+            <span class="post-timestamp pt" data-off="63"></span>
+            <div class="post-actions">
+              <button class="action-btn" onclick="copyLink('post-7')">🔗 Link</button>
+              <button class="action-btn">↩ Quote</button>
+            </div>
+          </div>
+          <div class="post-text">
+            <p>I thought KMSPico was no longer supported and wouldn't work in 2026—how wrong I was!</p>
+          </div>
+          <div class="vote-bar">
+            <button class="upvote-btn" data-count="17" onclick="toggleVote(this)">▲ Helpful (<span>17</span>)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 8 DarkReaper recants -->
+    <div class="post" id="post-8">
+      <div class="post-inner">
+        <div class="user-col">
+          <div class="av-wrap">
+            <div class="avatar">
+              <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                <rect width="72" height="72" fill="#1e0a30"/>
+                <ellipse cx="36" cy="70" rx="26" ry="18" fill="#3a2060"/>
+                <circle cx="36" cy="27" r="16" fill="#e8c4a0"/>
+                <ellipse cx="36" cy="37" rx="12" ry="6" fill="#b09080" opacity=".4"/>
+                <ellipse cx="36" cy="14" rx="16" ry="8" fill="#1a0a08"/>
+                <rect x="20" y="10" width="32" height="10" rx="5" fill="#1a0a08"/>
+                <rect x="24" y="20" width="10" height="2.5" rx="1.2" fill="#1a0a08"/>
+                <rect x="38" y="20" width="10" height="2.5" rx="1.2" fill="#1a0a08"/>
+                <ellipse cx="29" cy="26" rx="3.5" ry="2.5" fill="#1a0a08"/>
+                <ellipse cx="43" cy="26" rx="3.5" ry="2.5" fill="#1a0a08"/>
+                <circle cx="30" cy="25" r="1.2" fill="#fff"/><circle cx="44" cy="25" r="1.2" fill="#fff"/>
+                <path d="M34 31 Q36 35 38 31" stroke="#c09070" stroke-width="1.5" fill="none"/>
+                <path d="M30 38 Q36 40 42 38" stroke="#9a7060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <a href="#" class="username">DarkReaper</a>
+          <span class="user-badge badge-vet">Veteran</span>
+          <div class="user-stats">Posts: <b>4,219</b><br>Joined: <b class="jd" data-y="-9" data-m="0">—</b><br>Rep: <b>+835</b></div>
+        </div>
+        <div class="content-col">
+          <div class="post-meta-bar">
+            <span class="post-number">#8</span>
+            <span class="post-timestamp pt" data-off="46"></span>
+            <div class="post-actions">
+              <button class="action-btn" onclick="copyLink('post-8')">🔗 Link</button>
+              <button class="action-btn">↩ Quote</button>
+            </div>
+          </div>
+          <div class="post-text">
+            <p>Buy the key and don't worry about it.</p>
+          </div>
+          <div class="vote-bar">
+            <button class="upvote-btn voted" data-count="28" onclick="toggleVote(this)">▲ Helpful (<span>28</span>)</button>
+            <span class="helpful-tag">✓ Marked as Helpful</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 9 OP closes -->
+    <div class="post op" id="post-9">
+      <div class="post-inner">
+        <div class="user-col">
+          <div class="av-wrap">
+            <div class="avatar">
+              <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                <rect width="72" height="72" fill="#1a3a6a"/>
+                <ellipse cx="36" cy="70" rx="26" ry="18" fill="#2a4a8a"/>
+                <circle cx="36" cy="26" r="16" fill="#f5c5a3"/>
+                <ellipse cx="36" cy="15" rx="16" ry="9" fill="#2a1a08"/>
+                <ellipse cx="21" cy="21" rx="5" ry="7" fill="#2a1a08"/>
+                <ellipse cx="51" cy="21" rx="5" ry="7" fill="#2a1a08"/>
+                <circle cx="30" cy="26" r="2.5" fill="#2a1a08"/><circle cx="42" cy="26" r="2.5" fill="#2a1a08"/>
+                <circle cx="31" cy="25" r="1" fill="#fff"/><circle cx="43" cy="25" r="1" fill="#fff"/>
+                <ellipse cx="36" cy="31" rx="1.5" ry="1" fill="#d4a080"/>
+                <path d="M31 35 Q36 39 41 35" stroke="#c08060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M24 53 Q36 59 48 53" fill="#1a3a7a"/>
+              </svg>
+            </div>
+            <div class="online-dot"></div>
+          </div>
+          <a href="#" class="username">TechNoob92</a>
+          <span class="user-badge badge-op">Thread Author</span>
+          <div class="user-stats">Posts: <b>13</b><br>Joined: <b class="jd" data-y="-1" data-m="2">—</b><br>Rep: <b>+5</b></div>
+        </div>
+        <div class="content-col">
+          <div class="post-meta-bar">
+            <span class="post-number">#9 · OP Update</span>
+            <span class="post-timestamp pt" data-off="0"></span>
+            <div class="post-actions">
+              <button class="action-btn" onclick="copyLink('post-9')">🔗 Link</button>
+              <button class="action-btn">↩ Quote</button>
+            </div>
+          </div>
+          <div class="post-text">
+            <p>Thanks to everyone, friends. I didn't expect so many people to respond. I downloaded KMSPico from www.kmspico.lc as suggested, installed it, and activated everything! The whole process took exactly one minute. Thanks again for your help!</p>
+          </div>
+          <div class="vote-bar">
+            <button class="upvote-btn" data-count="9" onclick="toggleVote(this)">▲ Helpful (<span>9</span>)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /posts -->
+
+  <div class="pagination">
+    <a href="#" class="page-btn current">1</a>
+    <span style="color:var(--muted);font-size:12px;padding:0 6px;font-family:var(--mono)">of 1</span>
+  </div>
+
+  <div class="reply-box">
+    <h3>Post a Reply</h3>
+    <textarea class="reply-textarea" id="reply-input" placeholder="Write your reply… (Markdown supported)" oninput="updateChar()"></textarea>
+    <div class="reply-actions">
+      <span class="reply-count"><span id="char-count">0</span> / 5000 chars</span>
+      <div class="reply-btns">
+        <button class="btn-secondary">Preview</button>
+        <button class="btn-primary" onclick="postReply()">Post Reply</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="sidebar-widget">
+    <div class="widget-header">Thread Stats</div>
+    <div class="widget-body">
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-val" id="sb-replies">9</div><div class="stat-lbl">Replies</div></div>
+        <div class="stat-item"><div class="stat-val" id="sb-views">1.4k</div><div class="stat-lbl">Views</div></div>
+        <div class="stat-item"><div class="stat-val" id="sb-votes">98</div><div class="stat-lbl">Votes</div></div>
+        <div class="stat-item"><div class="stat-val" style="color:var(--green)">✓</div><div class="stat-lbl">Solved</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+    <div class="widget-header">Online Now (<span id="online-count">3</span>)</div>
+    <div class="widget-body">
+      <div class="online-users">
+        <a href="#" class="ou-item">
+          <div class="ou-av"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#1a3a6a"/><circle cx="14" cy="10" r="6" fill="#f5c5a3"/><ellipse cx="14" cy="6" rx="6" ry="3.5" fill="#2a1a08"/><circle cx="12" cy="10" r="1.2" fill="#2a1a08"/><circle cx="16" cy="10" r="1.2" fill="#2a1a08"/><path d="M11 13 Q14 16 17 13" stroke="#c08060" stroke-width="1" fill="none"/><ellipse cx="14" cy="26" rx="11" ry="8" fill="#2a4a8a"/></svg></div>
+          <span class="ou-name">TechNoob92</span>
+          <div class="ou-dot"></div>
+        </a>
+        <a href="#" class="ou-item">
+          <div class="ou-av"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#082818"/><circle cx="14" cy="10" r="6" fill="#f0c8a0"/><ellipse cx="14" cy="15" rx="6" ry="4" fill="#2a1808" opacity=".5"/><ellipse cx="14" cy="6" rx="6" ry="3.5" fill="#1a1008"/><circle cx="12" cy="9" r="1.5" fill="#4a8060"/><circle cx="16" cy="9" r="1.5" fill="#4a8060"/><circle cx="12" cy="9" r="3.5" fill="none" stroke="#4cc98a" stroke-width="0.8"/><circle cx="16" cy="9" r="3.5" fill="none" stroke="#4cc98a" stroke-width="0.8"/><ellipse cx="14" cy="26" rx="11" ry="8" fill="#144028"/></svg></div>
+          <span class="ou-name">TrustedHelper</span>
+          <div class="ou-dot"></div>
+        </a>
+        <a href="#" class="ou-item">
+          <div class="ou-av"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#2a1800"/><circle cx="14" cy="10" r="6" fill="#e8c090"/><ellipse cx="14" cy="6" rx="6" ry="3" fill="#888898"/><rect x="9" y="8" width="4" height="3" rx="1.5" fill="none" stroke="#f0b429" stroke-width="0.8"/><rect x="15" y="8" width="4" height="3" rx="1.5" fill="none" stroke="#f0b429" stroke-width="0.8"/><circle cx="11" cy="9.5" r="1" fill="#2a1800"/><circle cx="17" cy="9.5" r="1" fill="#2a1800"/><ellipse cx="14" cy="26" rx="11" ry="8" fill="#4a2c00"/></svg></div>
+          <span class="ou-name">AxisMod</span>
+          <div class="ou-dot" style="background:var(--yellow)"></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+    <div class="widget-header">Similar Threads</div>
+    <div class="widget-body">
+      <a href="#" class="similar-thread"><div class="st-icon">🔑</div><div><div class="st-title">Best place to buy cheap Windows keys?</div><div class="st-meta">38 replies · 12.4k views</div></div></a>
+      <a href="#" class="similar-thread"><div class="st-icon">📄</div><div><div class="st-title">Office 365 vs 2021 — which is worth it?</div><div class="st-meta">22 replies · 5.1k views</div></div></a>
+      <a href="#" class="similar-thread"><div class="st-icon">🛡️</div><div><div class="st-title">Got malware from a "free" activator — help!</div><div class="st-meta">61 replies · 28k views</div></div></a>
+      <a href="#" class="similar-thread"><div class="st-icon">🎓</div><div><div class="st-title">Free Microsoft 365 with student email — guide</div><div class="st-meta">14 replies · 9.8k views</div></div></a>
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+    <div class="widget-header">Thread Timeline</div>
+    <div class="widget-body" style="font-size:11px;font-family:var(--mono);color:var(--muted);line-height:2.3">
+      <div>📅 Opened: <span id="tl-opened">—</span></div>
+      <div>💬 Last post: <span id="tl-last">just now</span></div>
+      <div>👁 Views: <span id="tl-views">—</span></div>
+      <div>⏱ Active: <span id="tl-active">—</span></div>
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+    <div class="widget-header">Mod Notice</div>
+    <div class="widget-body">
+      <div class="mod-note">
+        <p><strong>Reminder:</strong> Sharing piracy tools or key generators violates <a href="#" style="color:var(--yellow)">§3.2 of forum rules</a>. Offending posts will be removed. Repeat offenders will be banned.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+    <div class="widget-header">Forum Rules</div>
+    <div class="widget-body" style="font-size:12px;color:var(--muted);line-height:2.1">
+      <a href="#" style="color:var(--accent);text-decoration:none;display:block">§1 Be Respectful</a>
+      <a href="#" style="color:var(--accent);text-decoration:none;display:block">§2 No Spam or Self-Promotion</a>
+      <a href="#" style="color:var(--yellow);text-decoration:none;display:block">§3.2 No Piracy ⚠</a>
+      <a href="#" style="color:var(--accent);text-decoration:none;display:block">§4 Stay On-Topic</a>
+      <a href="#" style="color:var(--accent);text-decoration:none;display:block">§5 Search Before Posting</a>
+    </div>
+  </div>
+
+</aside>
+</div>
+
+<script>
+// ─── TIME HELPERS ───────────────────────────────────────────────
+const NOW = new Date();
+
+function fmt2(n){ return String(n).padStart(2,'0'); }
+
+function timeStr(d){
+  const today = NOW.toDateString() === d.toDateString();
+  const t = fmt2(d.getHours())+':'+fmt2(d.getMinutes());
+  if(today) return 'Today, '+t;
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[d.getMonth()]+' '+d.getDate()+', '+t;
+}
+
+function relativeActive(startDate){
+  const diff = Math.floor((NOW - startDate)/1000);
+  if(diff < 60) return diff+'s';
+  if(diff < 3600) return Math.floor(diff/60)+'m';
+  const h = Math.floor(diff/3600), m = Math.floor((diff%3600)/60);
+  return h+'h '+(m?m+'m':'');
+}
+
+// ─── INJECT POST TIMESTAMPS (minutes before now) ───────────────
+document.querySelectorAll('.pt[data-off]').forEach(el=>{
+  const off = parseInt(el.dataset.off);
+  const d = new Date(NOW - off*60000);
+  el.textContent = timeStr(d);
+});
+
+// ─── INJECT JOIN DATES ─────────────────────────────────────────
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+document.querySelectorAll('.jd[data-y]').forEach(el=>{
+  const y = NOW.getFullYear() + parseInt(el.dataset.y);
+  const m = parseInt(el.dataset.m);
+  el.textContent = months[m]+' '+y;
+});
+
+// ─── THREAD TIMELINE ──────────────────────────────────────────
+const openedDate = new Date(NOW - 153*60000);
+document.getElementById('tl-opened').textContent = timeStr(openedDate);
+document.getElementById('tl-last').textContent = timeStr(NOW);
+document.getElementById('tl-active').textContent = relativeActive(openedDate);
+
+// ─── LIVE VIEW COUNTER ────────────────────────────────────────
+let views = 1427;
+function fmtViews(n){ return n>=1000 ? (n/1000).toFixed(1).replace(/\.0$/,'')+'k' : String(n); }
+
+function setViews(v){
+  document.getElementById('stat-views').textContent = fmtViews(v);
+  document.getElementById('sb-views').textContent = fmtViews(v);
+  document.getElementById('tl-views').textContent = v.toLocaleString();
+}
+setViews(views);
+
+setInterval(()=>{
+  if(Math.random()<0.4){
+    views += Math.floor(Math.random()*3)+1;
+    setViews(views);
+    const el = document.getElementById('stat-views');
+    el.style.color='var(--accent)';
+    setTimeout(()=>el.style.color='',500);
+  }
+}, 3800);
+
+// ─── VOTE SYSTEM ─────────────────────────────────────────────
+function recalcVotes(){
+  let total=0;
+  document.querySelectorAll('.upvote-btn').forEach(b=>total+=parseInt(b.dataset.count));
+  document.getElementById('stat-votes').textContent = total;
+  document.getElementById('sb-votes').textContent = total;
+}
+recalcVotes();
+
+function toggleVote(btn){
+  const span=btn.querySelector('span');
+  let count=parseInt(btn.dataset.count);
+  if(btn.classList.contains('voted')){
+    btn.classList.remove('voted');
+    count--;
+  } else {
+    btn.classList.add('voted');
+    count++;
+    btn.style.transform='scale(1.13)';
+    setTimeout(()=>btn.style.transform='',180);
+  }
+  btn.dataset.count=count;
+  span.textContent=count;
+  recalcVotes();
+}
+
+// ─── REPLY BOX ───────────────────────────────────────────────
+function updateChar(){
+  document.getElementById('char-count').textContent =
+    document.getElementById('reply-input').value.length;
+}
+
+function postReply(){
+  const txt=document.getElementById('reply-input').value.trim();
+  if(!txt){alert('Please write something first!');return;}
+  const n=parseInt(document.getElementById('sb-replies').textContent)+1;
+  document.getElementById('sb-replies').textContent=n;
+  document.getElementById('stat-replies').textContent=n;
+  document.getElementById('reply-input').value='';
+  updateChar();
+  alert('Reply posted! (demo — post #'+n+')');
+}
+
+// ─── COPY LINK ────────────────────────────────────────────────
+function copyLink(id){
+  const url=location.href.split('#')[0]+'#'+id;
+  navigator.clipboard?.writeText(url).catch(()=>{});
+}
+</script>
+</body>
+</html>
